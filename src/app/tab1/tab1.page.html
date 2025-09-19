@@ -1,0 +1,39 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>
+      Liste des musiques
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-list>
+    @for (musique of musiques; track musique.id) {
+      <ion-item button (click)="goToVote(musique.id)">
+        <div class="order-number" slot="start">
+          {{ musique.order }}
+        </div>
+        <ion-thumbnail slot="start">
+          <img [src]="musique.image" alt="Image de l'artiste">
+        </ion-thumbnail>
+        <ion-label>
+          <h2>{{ musique.titre }}</h2>
+          <h3>{{ musique.artiste }}</h3>
+          <p>{{ musique.pays }}</p>
+        </ion-label>
+        @if (musique.isVoted) {
+          <ion-icon name="checkmark-done-outline" color="green"></ion-icon>        }
+        @else{
+          <ion-icon name="close-outline" color="red"></ion-icon>        }
+      </ion-item>
+    } @empty {
+      <ion-item>
+        <ion-label>Aucune musique n'a été trouvée.</ion-label>
+      </ion-item>
+    }
+  </ion-list>
+
+  <ion-fab vertical="bottom" horizontal="center" slot="fixed">
+    <ion-button>Commencer les votes</ion-button>
+  </ion-fab>
+</ion-content>

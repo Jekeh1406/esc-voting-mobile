@@ -1,0 +1,14 @@
+ion-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.flag-thumbnail {
+  // Ajustez la largeur et la hauteur de votre conteneur si nécessaire
+  width: 32px;
+  height: 24px;
+}
+
+.flag-thumbnail img {
+  object-fit: contain;
+}

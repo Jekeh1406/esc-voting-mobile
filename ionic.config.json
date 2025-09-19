@@ -1,0 +1,7 @@
+{
+  "name": "esc-voting-mobile",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

@@ -1,0 +1,62 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/"></ion-back-button>
+    </ion-buttons>
+
+    <ion-title>
+      <span class="title-text">{{ musique?.order }}. {{ musique?.titre }} - {{ musique?.artiste }}</span>
+    </ion-title>
+
+    <ion-buttons slot="end">
+      <ion-thumbnail class="flag-thumbnail">
+        <img [src]="'https://flagcdn.com/64x48/' + musique?.codePays + '.png'" alt="Drapeau du pays" class="flag-image" />
+      </ion-thumbnail>
+    </ion-buttons>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <form [formGroup]="voteForm">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title class="ion-text-center">Évaluez la performance</ion-card-title>
+        <ion-card-subtitle class="ion-text-center">Notez sur une échelle de 1 à 5</ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content>
+        <ion-item>
+          <ion-label position="floating">Voix</ion-label>
+          <ion-input type="number" formControlName="noteVoix"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label position="floating">Musique</ion-label>
+          <ion-input type="number" formControlName="noteMusique"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label position="floating">Interprétation</ion-label>
+          <ion-input type="number" formControlName="noteInterpretation"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label position="floating">Mise en scène</ion-label>
+          <ion-input type="number" formControlName="noteMiseEnScene"></ion-input>
+        </ion-item>
+      </ion-card-content>
+    </ion-card>
+
+    <div class="ion-padding">
+      @if (musique?.isVoted) {
+        <ion-button expand="block" type="submit" (click)="changeStatusIsUpdating()">
+          Modifier les notes
+        </ion-button>
+      }
+      @else{
+        <ion-button expand="block" type="submit" [disabled]="voteForm.invalid">
+          Valider le vote
+        </ion-button>
+      }
+
+    </div>
+  </form>
+</ion-content>
